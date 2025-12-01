@@ -1,0 +1,332 @@
+{% comment %}
+  Marquee Scroll Pro - Marquee Block
+  FREE: Basic | GROWTH: Full control | ADVANCED: Scheduling
+{% endcomment %}
+
+{%- liquid
+  assign should_show = true
+  
+  if block.settings.enable_schedule
+    assign now = 'now' | date: '%s' | times: 1
+    
+    if block.settings.start_date != blank
+      assign start_date = block.settings.start_date | date: '%s' | times: 1
+      if start_date > 0 and now < start_date
+        assign should_show = false
+      endif
+    endif
+    
+    if block.settings.end_date != blank
+      assign end_date = block.settings.end_date | date: '%s' | times: 1
+      if end_date > 0 and now > end_date
+        assign should_show = false
+      endif
+    endif
+  endif
+-%}
+
+{% if should_show %}
+{%- style -%}
+  .announcement-bar-wrapper-{{ section.id }} {
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    overflow: hidden;
+    background-color: {{ block.settings.bg_color }};
+  }
+
+  #marquee-{{ section.id }} {
+    width: 100%;
+    overflow: hidden;
+    background-color: {{ block.settings.bg_color }};
+    color: {{ block.settings.text_color }};
+    font-size: {{ block.settings.font_size }};
+    height: {{ block.settings.height }};
+    display: flex;
+    align-items: center;
+    position: relative;
+  }
+
+  #marquee-{{ section.id }} .marquee-content {
+    display: flex;
+    white-space: nowrap;
+    will-change: transform;
+  }
+
+  #marquee-{{ section.id }} .marquee-track {
+    display: flex;
+    animation: scroll-{{ section.id }} {{ block.settings.speed }}s linear infinite;
+    {% if block.settings.direction == 'reverse' %}
+    animation-direction: reverse;
+    {% endif %}
+  }
+
+  #marquee-{{ section.id }} .marquee-text {
+    padding: 0 3rem;
+    display: inline-block;
+    white-space: nowrap;
+  }
+
+  {% if block.settings.pause_hover %}
+  #marquee-{{ section.id }}:hover .marquee-track {
+    animation-play-state: paused;
+  }
+  {% endif %}
+
+  @keyframes scroll-{{ section.id }} {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-100%);
+    }
+  }
+
+  /* Responsive adjustments */
+  @media (max-width: 768px) {
+    #marquee-{{ section.id }} {
+      font-size: calc({{ block.settings.font_size }} * 0.85);
+    }
+    #marquee-{{ section.id }} .marquee-text {
+      padding: 0 2rem;
+    }
+  }
+{%- endstyle -%}
+
+<div class="announcement-bar-wrapper-{{ section.id }}">
+  {% if block.settings.clickable and block.settings.link_url != blank %}
+    <a href="{{ block.settings.link_url }}" target="{{ block.settings.link_target }}" style="text-decoration: none; color: inherit; display: block; width: 100%;">
+  {% endif %}
+  
+  <div id="marquee-{{ section.id }}" class="scrolling-announcement-bar">
+    <div class="marquee-content">
+      {%- assign message_1 = block.settings.message_1 | default: "Welcome to our store!" -%}
+      {%- assign message_2 = block.settings.message_2 -%}
+      {%- assign message_3 = block.settings.message_3 -%}
+      
+      {%- comment -%} First set of messages {%- endcomment -%}
+      <div class="marquee-track">
+        <span class="marquee-text">{{ message_1 }}</span>
+        {% if message_2 != blank %}
+          <span class="marquee-text">{{ message_2 }}</span>
+        {% endif %}
+        {% if message_3 != blank %}
+          <span class="marquee-text">{{ message_3 }}</span>
+        {% endif %}
+        <span class="marquee-text">{{ message_1 }}</span>
+        {% if message_2 != blank %}
+          <span class="marquee-text">{{ message_2 }}</span>
+        {% endif %}
+        {% if message_3 != blank %}
+          <span class="marquee-text">{{ message_3 }}</span>
+        {% endif %}
+        <span class="marquee-text">{{ message_1 }}</span>
+        {% if message_2 != blank %}
+          <span class="marquee-text">{{ message_2 }}</span>
+        {% endif %}
+        {% if message_3 != blank %}
+          <span class="marquee-text">{{ message_3 }}</span>
+        {% endif %}
+        <span class="marquee-text">{{ message_1 }}</span>
+        {% if message_2 != blank %}
+          <span class="marquee-text">{{ message_2 }}</span>
+        {% endif %}
+        {% if message_3 != blank %}
+          <span class="marquee-text">{{ message_3 }}</span>
+        {% endif %}
+      </div>
+      
+      {%- comment -%} Duplicate track for seamless infinite scroll {%- endcomment -%}
+      <div class="marquee-track" aria-hidden="true">
+        <span class="marquee-text">{{ message_1 }}</span>
+        {% if message_2 != blank %}
+          <span class="marquee-text">{{ message_2 }}</span>
+        {% endif %}
+        {% if message_3 != blank %}
+          <span class="marquee-text">{{ message_3 }}</span>
+        {% endif %}
+        <span class="marquee-text">{{ message_1 }}</span>
+        {% if message_2 != blank %}
+          <span class="marquee-text">{{ message_2 }}</span>
+        {% endif %}
+        {% if message_3 != blank %}
+          <span class="marquee-text">{{ message_3 }}</span>
+        {% endif %}
+        <span class="marquee-text">{{ message_1 }}</span>
+        {% if message_2 != blank %}
+          <span class="marquee-text">{{ message_2 }}</span>
+        {% endif %}
+        {% if message_3 != blank %}
+          <span class="marquee-text">{{ message_3 }}</span>
+        {% endif %}
+        <span class="marquee-text">{{ message_1 }}</span>
+        {% if message_2 != blank %}
+          <span class="marquee-text">{{ message_2 }}</span>
+        {% endif %}
+        {% if message_3 != blank %}
+          <span class="marquee-text">{{ message_3 }}</span>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  
+  {% if block.settings.clickable and block.settings.link_url != blank %}
+    </a>
+  {% endif %}
+</div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Announcement Bar",
+  "target": "section",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "⭐ Upgrade for advanced features: multiple messages, custom colors, animation controls & scheduling"
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "message_1",
+      "label": "Message 1",
+      "default": "🎉 Welcome to our store! Free shipping on orders over $50!"
+    },
+    {
+      "type": "text",
+      "id": "message_2",
+      "label": "Message 2 (Growth)",
+      "info": "Add rotating messages with Growth plan"
+    },
+    {
+      "type": "text",
+      "id": "message_3",
+      "label": "Message 3 (Growth)",
+      "info": "Growth plan"
+    },
+    {
+      "type": "header",
+      "content": "Appearance (Growth)"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "select",
+      "id": "font_size",
+      "label": "Font size",
+      "options": [
+        { "value": "14px", "label": "Small" },
+        { "value": "16px", "label": "Medium" },
+        { "value": "18px", "label": "Large" }
+      ],
+      "default": "16px"
+    },
+    {
+      "type": "select",
+      "id": "height",
+      "label": "Bar height",
+      "options": [
+        { "value": "40px", "label": "Short" },
+        { "value": "50px", "label": "Medium" },
+        { "value": "60px", "label": "Tall" }
+      ],
+      "default": "50px"
+    },
+    {
+      "type": "header",
+      "content": "Animation (Growth)"
+    },
+    {
+      "type": "select",
+      "id": "direction",
+      "label": "Direction",
+      "options": [
+        { "value": "normal", "label": "← Left to Right" },
+        { "value": "reverse", "label": "→ Right to Left" }
+      ],
+      "default": "normal"
+    },
+    {
+      "type": "range",
+      "id": "speed",
+      "label": "Speed",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 30,
+      "unit": "s"
+    },
+    {
+      "type": "checkbox",
+      "id": "pause_hover",
+      "label": "Pause on hover",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Link Settings (Growth)"
+    },
+    {
+      "type": "checkbox",
+      "id": "clickable",
+      "label": "Make bar clickable",
+      "default": false,
+      "info": "Turn entire bar into a clickable link"
+    },
+    {
+      "type": "url",
+      "id": "link_url",
+      "label": "Link URL"
+    },
+    {
+      "type": "select",
+      "id": "link_target",
+      "label": "Open link in",
+      "options": [
+        { "value": "_self", "label": "Same tab" },
+        { "value": "_blank", "label": "New tab" }
+      ],
+      "default": "_self"
+    },
+    {
+      "type": "header",
+      "content": "Scheduling (Advanced)"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_schedule",
+      "label": "Enable scheduling",
+      "default": false,
+      "info": "Automatically show/hide bar based on dates"
+    },
+    {
+      "type": "text",
+      "id": "start_date",
+      "label": "Start date",
+      "info": "Format: YYYY-MM-DD (e.g., 2025-12-01)"
+    },
+    {
+      "type": "text",
+      "id": "end_date",
+      "label": "End date",
+      "info": "Format: YYYY-MM-DD (e.g., 2025-12-31)"
+    }
+  ]
+}
+{% endschema %}

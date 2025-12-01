@@ -1,0 +1,17 @@
+
+# Extension configuration for Marquee scroll Pro
+api_version = "2024-10"
+
+[[extensions]]
+
+uid = "afd08fc5-c6c6-fb73-aa41-b988c85f0819a8674fce"
+
+type = "theme"
+name = "Marquee Scroll Pro"
+handle = "marquee-scroll-pro"
+
+[extensions.settings]
+
+[[extensions.settings.blocks]]
+type = "marquee"
+name = "Marquee Scroll Bar"

@@ -1,0 +1,29 @@
+client_id = "6d3afcbffa9d1e12bf9afd38b61ccdda"
+name = "Marquee-scroll-Pro"
+application_url = "https://marquee-scroll-pro.fly.dev"
+embedded = true
+
+[access_scopes]
+scopes = "write_content"
+
+[auth]
+redirect_urls = [
+  "https://marquee-scroll-pro.fly.dev/auth/callback",
+  "https://marquee-scroll-pro.fly.dev/auth/shopify/callback",
+  "https://marquee-scroll-pro.fly.dev/api/auth/callback"
+]
+
+[webhooks]
+api_version = "2026-01"
+
+  [[webhooks.subscriptions]]
+  topics = [ "app/uninstalled" ]
+  uri = "/webhooks"
+
+  [[webhooks.subscriptions]]
+  compliance_topics = [ "customers/data_request", "customers/redact", "shop/redact" ]
+  uri = "/webhooks"
+
+[build]
+automatically_update_urls_on_dev = true
+dev_store_url = "marquee-scroll-2.myshopify.com"
